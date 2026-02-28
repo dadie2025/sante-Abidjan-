@@ -1,0 +1,17 @@
+{
+  "communes": [
+    { "id": 1, "nom": "Cocody", "statut": "rouge", "cas": 245, "lat": 5.3600, "lng": -3.9900 },
+    { "id": 2, "nom": "Plateau", "statut": "orange", "cas": 89, "lat": 5.3300, "lng": -4.0100 },
+    { "id": 3, "nom": "Treichville", "statut": "vert", "cas": 12, "lat": 5.3100, "lng": -4.0100 },
+    { "id": 4, "nom": "Yopougon", "statut": "rouge", "cas": 312, "lat": 5.3500, "lng": -4.0800 },
+    { "id": 5, "nom": "Abobo", "statut": "rouge", "cas": 278, "lat": 5.4200, "lng": -4.0200 },
+    { "id": 6, "nom": "Adjamé", "statut": "orange", "cas": 67, "lat": 5.3400, "lng": -4.0300 },
+    { "id": 7, "nom": "Koumassi", "statut": "vert", "cas": 8, "lat": 5.2900, "lng": -3.9600 },
+    { "id": 8, "nom": "Port-Bouët", "statut": "orange", "cas": 45, "lat": 5.2600, "lng": -3.9400 },
+    { "id": 9, "nom": "Marcory", "statut": "vert", "cas": 15, "lat": 5.3100, "lng": -3.9800 },
+    { "id": 10, "nom": "Bingerville", "statut": "vert", "cas": 3, "lat": 5.3500, "lng": -3.9000 },
+    { "id": 11, "nom": "Anyama", "statut": "orange", "cas": 56, "lat": 5.4800, "lng": -4.0500 },
+    { "id": 12, "nom": "Songon", "statut": "vert", "cas": 0, "lat": 5.3200, "lng": -4.2300 },
+    { "id": 13, "nom": "Attécoubé", "statut": "rouge", "cas": 156, "lat": 5.3300, "lng": -4.0500 }
+  ]
+}

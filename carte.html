@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte - Santé Abidjan</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- BARRE DE NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-hospital"></i>
+            <span>Santé Abidjan</span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+            <li><a href="carte.html" class="active"><i class="fas fa-map"></i> Carte des communes</a></li>
+            <li><a href="index.html#statistiques"><i class="fas fa-chart-bar"></i> Statistiques</a></li>
+            <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- PAGE CARTE -->
+    <div class="carte-page">
+        <div class="carte-header">
+            <h1>Carte sanitaire des communes d'Abidjan</h1>
+            <div class="legende">
+                <div class="legende-item">
+                    <span class="couleur-rouge"></span> Zone infectée
+                </div>
+                <div class="legende-item">
+                    <span class="couleur-orange"></span> Zone à risque
+                </div>
+                <div class="legende-item">
+                    <span class="couleur-vert"></span> Zone saine
+                </div>
+            </div>
+        </div>
+
+        <!-- ZONE DE LA CARTE -->
+        <div id="map"></div>
+
+        <!-- BOUTON CHAT -->
+        <!-- ========== CHAT BOX INTERACTIVE ========== -->
+<!-- Bouton flottant -->
+<button id="chat-button" class="chat-button">
+    <i class="fas fa-comment"></i>
+    <span class="chat-badge" id="chat-badge" style="display: none;">1</span>
+</button>
+
+<!-- Fenêtre de chat -->
+<div id="chat-container" class="chat-container" style="display: none;">
+    <!-- En-tête -->
+    <div class="chat-header">
+        <div class="chat-header-title">
+            <i class="fas fa-comment-dots"></i>
+            <span>Chat de signalement</span>
+        </div>
+        <div class="chat-header-actions">
+            <button id="minimize-chat" class="chat-header-btn">−</button>
+            <button id="close-chat" class="chat-header-btn">✖</button>
+        </div>
+    </div>
+    
+    <!-- Messages -->
+    <div class="chat-messages" id="chat-messages">
+        <!-- Message de bienvenue -->
+        <div class="message bot-message">
+            <div class="message-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="message-content">
+                <div class="message-text">Bonjour ! Je suis l'assistant de signalement. Comment puis-je vous aider ?</div>
+                <div class="message-time">À l'instant</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Zone de saisie -->
+    <div class="chat-footer">
+        <div class="chat-input-wrapper">
+            <input type="text" id="chat-input" class="chat-input" 
+                   placeholder="Écrivez votre message..." autocomplete="off">
+            <button id="chat-send" class="chat-send-btn">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+        <div class="chat-quick-options">
+            <button class="quick-option" data-message="Signaler un cas">🚨 Signaler</button>
+            <button class="quick-option" data-message="Voir les statistiques">📊 Stats</button>
+            <button class="quick-option" data-message="Numéros d'urgence">📞 Urgences</button>
+        </div>
+    </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Notre script -->
+    <script src="carte.js"></script>
+    <!-- ========== À METTRE VERS LA FIN, AVANT </body> ========== -->
+
+<!-- Bouton de contrôle des alertes (repositionné) -->
+<div style="position: fixed; bottom: 30px; left: 20px; z-index: 999;">
+    <button id="surveillance-btn" onclick="toggleSurveillance()" 
+            style="background: #3498db; color: white; border: none; 
+                   padding: 10px 20px; border-radius: 30px; 
+                   font-size: 14px; font-weight: bold; cursor: pointer;
+                   box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+                   display: flex; align-items: center; gap: 5px;">
+        <span style="font-size: 16px;">📍</span> Activer
+    </button>
+</div>
+
+<!-- État de la surveillance (à côté du bouton) -->
+<div id="surveillance-status" style="position: fixed; bottom: 80px; left: 20px; 
+     background: rgba(255,255,255,0.9); padding: 5px 10px; border-radius: 20px; 
+     box-shadow: 0 2px 5px rgba(0,0,0,0.1); font-size: 12px; z-index: 999;
+     border: 1px solid #ddd;">
+    📡 <span id="status-text">Désactivée</span>
+</div>
+
+
+</body>
+</html>

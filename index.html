@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santé Abidjan - Surveillance des communes</title>
+    
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Leaflet CSS pour la carte -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- Bouton activation surveillance -->
+<button id="surveillance-btn" class="surveillance-btn" style="display: none;">
+    📍 Activer alarme proximité
+</button>
+
+<!-- Bannière d'alerte (sera créée dynamiquement) -->
+<body>
+    <!-- BARRE DE NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-hospital"></i>
+            <span>Santé Abidjan</span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="active"><i class="fas fa-home"></i> Accueil</a></li>
+            <li><a href="carte.html"><i class="fas fa-map"></i> Carte des communes</a></li>
+            <li><a href="#statistiques"><i class="fas fa-chart-bar"></i> Statistiques</a></li>
+            <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- SECTION HERO (ACCUEIL) -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Surveillance sanitaire d'Abidjan</h1>
+            <p>Suivez en temps réel l'état sanitaire des 13 communes d'Abidjan</p>
+            <a href="carte.html" class="btn-primary">
+                <i class="fas fa-map-marked-alt"></i> Voir la carte
+            </a>
+        </div>
+    </section>
+
+    <!-- STATISTIQUES RAPIDES -->
+    <section id="statistiques" class="stats">
+        <h2 class="section-title">Aperçu rapide</h2>
+        <div class="stats-container">
+            <div class="stat-card">
+                <i class="fas fa-city fa-3x"></i>
+                <div class="stat-number">13</div>
+                <div class="stat-label">Communes</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-circle text-red fa-3x"></i>
+                <div class="stat-number" id="zones-rouges">4</div>
+                <div class="stat-label">Zones infectées</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-circle text-orange fa-3x"></i>
+                <div class="stat-number" id="zones-oranges">4</div>
+                <div class="stat-label">Zones à risque</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-circle text-green fa-3x"></i>
+                <div class="stat-number" id="zones-vertes">5</div>
+                <div class="stat-label">Zones saines</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FONCTIONNALITÉS -->
+    <section class="features">
+        <h2 class="section-title">Fonctionnalités</h2>
+        <div class="features-container">
+            <div class="feature-card">
+                <i class="fas fa-map fa-3x"></i>
+                <h3>Carte interactive</h3>
+                <p>Visualisez toutes les communes d'Abidjan avec code couleur selon le niveau d'infection</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-bell fa-3x"></i>
+                <h3>Alertes en temps réel</h3>
+                <p>Soyez informé dès qu'une zone change de statut</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-chart-line fa-3x"></i>
+                <h3>Statistiques détaillées</h3>
+                <p>Suivez l'évolution de la situation dans chaque commune</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-comments fa-3x"></i>
+                <h3>Chat de signalement</h3>
+                <p>Signalez des cas ou posez des questions aux autorités</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Santé Abidjan</h4>
+                <p>Plateforme de surveillance sanitaire des communes d'Abidjan</p>
+            </div>
+            <div class="footer-section">
+                <h4>Liens utiles</h4>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="carte.html">Carte</a></li>
+                    <li><a href="#statistiques">Statistiques</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><i class="fas fa-phone"></i> +225 0103493917</p>
+                <p><i class="fas fa-envelope"></i> contact@santeabidjan.ci</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026Santé Abidjan - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
